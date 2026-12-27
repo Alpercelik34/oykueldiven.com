@@ -21,3 +21,6 @@ export function slugify(text: string): string {
     .replace(/\s+/g, "-")
     .replace(/-+/g, "-");
 }
+
+// Fiyatları sitede tekrar göstermek için true yapın.
+export const SHOW_PRICES: boolean = false;

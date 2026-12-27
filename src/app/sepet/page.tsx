@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCart } from "@/lib/cart";
-import { formatTRY } from "@/lib/format";
+import { formatTRY, SHOW_PRICES } from "@/lib/format";
 import { useSettings } from "@/lib/settings-context";
 
 export default function CartPage() {
@@ -58,9 +58,11 @@ export default function CartPage() {
                 {item.unit && (
                   <p className="text-xs text-ink-500">{item.unit}</p>
                 )}
-                <p className="mt-1 text-sm font-semibold text-ink-900">
-                  {formatTRY(item.price)}
-                </p>
+                {SHOW_PRICES && (
+                  <p className="mt-1 text-sm font-semibold text-ink-900">
+                    {formatTRY(item.price)}
+                  </p>
+                )}
               </div>
               <div className="flex flex-col items-end justify-between">
                 <button
@@ -86,9 +88,11 @@ export default function CartPage() {
                     +
                   </button>
                 </div>
-                <p className="text-sm font-bold text-ink-900">
-                  {formatTRY(item.price * item.qty)}
-                </p>
+                {SHOW_PRICES && (
+                  <p className="text-sm font-bold text-ink-900">
+                    {formatTRY(item.price * item.qty)}
+                  </p>
+                )}
               </div>
             </div>
           ))}
@@ -96,30 +100,32 @@ export default function CartPage() {
 
         <aside className="h-fit rounded-xl border border-ink-200 bg-white p-5">
           <h2 className="font-semibold text-ink-900 mb-4">Sipariş Özeti</h2>
-          <dl className="space-y-2 text-sm">
-            <div className="flex justify-between">
-              <dt className="text-ink-600">Ara Toplam</dt>
-              <dd className="font-medium">{formatTRY(total)}</dd>
-            </div>
-            <div className="flex justify-between">
-              <dt className="text-ink-600">Kargo</dt>
-              <dd className="font-medium">
-                {shipping === 0 ? "Ücretsiz" : formatTRY(shipping)}
-              </dd>
-            </div>
-            {shipping > 0 && (
-              <p className="text-xs text-brand-700">
-                {formatTRY(site.freeShippingLimit - total)} daha ekleyin, kargo
-                ücretsiz olsun.
-              </p>
-            )}
-            <div className="border-t border-ink-200 pt-2 flex justify-between text-base">
-              <dt className="font-semibold">Toplam</dt>
-              <dd className="font-bold text-brand-700">
-                {formatTRY(grandTotal)}
-              </dd>
-            </div>
-          </dl>
+          {SHOW_PRICES && (
+            <dl className="space-y-2 text-sm">
+              <div className="flex justify-between">
+                <dt className="text-ink-600">Ara Toplam</dt>
+                <dd className="font-medium">{formatTRY(total)}</dd>
+              </div>
+              <div className="flex justify-between">
+                <dt className="text-ink-600">Kargo</dt>
+                <dd className="font-medium">
+                  {shipping === 0 ? "Ücretsiz" : formatTRY(shipping)}
+                </dd>
+              </div>
+              {shipping > 0 && (
+                <p className="text-xs text-brand-700">
+                  {formatTRY(site.freeShippingLimit - total)} daha ekleyin, kargo
+                  ücretsiz olsun.
+                </p>
+              )}
+              <div className="border-t border-ink-200 pt-2 flex justify-between text-base">
+                <dt className="font-semibold">Toplam</dt>
+                <dd className="font-bold text-brand-700">
+                  {formatTRY(grandTotal)}
+                </dd>
+              </div>
+            </dl>
+          )}
           <Link
             href="/odeme"
             className="mt-5 block rounded-lg bg-brand-600 px-4 py-3 text-center font-semibold text-white hover:bg-brand-700"

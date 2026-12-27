@@ -6,7 +6,7 @@ import {
   getProductsByCategory,
   getSettings,
 } from "@/lib/db";
-import { formatTRY } from "@/lib/format";
+import { formatTRY, SHOW_PRICES } from "@/lib/format";
 import { AddToCartButton } from "@/components/AddToCartButton";
 import { ProductCard } from "@/components/ProductCard";
 import { SITE_BRAND, SITE_URL, absoluteUrl } from "@/lib/seo";
@@ -65,7 +65,7 @@ export default async function ProductDetailPage(
     brand: product.brand
       ? { "@type": "Brand", name: product.brand }
       : undefined,
-    offers: {
+    offers: SHOW_PRICES ? {
       "@type": "Offer",
       url: absoluteUrl(`/urunler/${product.slug}`),
       priceCurrency: "TRY",
@@ -75,7 +75,7 @@ export default async function ProductDetailPage(
           ? "https://schema.org/InStock"
           : "https://schema.org/OutOfStock",
       seller: { "@type": "Organization", name: SITE_BRAND },
-    },
+    } : undefined,
   };
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -152,7 +152,7 @@ export default async function ProductDetailPage(
             alt={product.name}
             className="w-full aspect-square object-cover"
           />
-          {discount > 0 && (
+          {SHOW_PRICES && discount > 0 && (
             <span className="absolute top-3 left-3 rounded-md bg-red-500 px-3 py-1 text-sm font-bold text-white">
               %{discount} İNDİRİM
             </span>
@@ -172,16 +172,18 @@ export default async function ProductDetailPage(
             <p className="mt-1 text-sm text-ink-500">Ürün Kodu: {product.sku}</p>
           )}
 
-          <div className="mt-4 flex items-baseline gap-3">
-            <span className="text-3xl font-bold text-ink-900">
-              {formatTRY(product.price)}
-            </span>
-            {product.oldPrice && product.oldPrice > product.price && (
-              <span className="text-lg text-ink-500 line-through">
-                {formatTRY(product.oldPrice)}
+          {SHOW_PRICES && (
+            <div className="mt-4 flex items-baseline gap-3">
+              <span className="text-3xl font-bold text-ink-900">
+                {formatTRY(product.price)}
               </span>
-            )}
-          </div>
+              {product.oldPrice && product.oldPrice > product.price && (
+                <span className="text-lg text-ink-500 line-through">
+                  {formatTRY(product.oldPrice)}
+                </span>
+              )}
+            </div>
+          )}
           {product.unit && (
             <p className="mt-1 text-sm text-ink-600">
               Satış birimi: {product.unit}

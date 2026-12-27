@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatTRY } from "@/lib/format";
+import { formatTRY, SHOW_PRICES } from "@/lib/format";
 import type { Product } from "@/lib/types";
 import { AddToCartButton } from "./AddToCartButton";
 
@@ -20,7 +20,7 @@ export function ProductCard({ product }: { product: Product }) {
             className="w-full h-full object-cover group-hover:scale-105 transition-transform"
           />
         </div>
-        {discount > 0 && (
+        {SHOW_PRICES && discount > 0 && (
           <span className="absolute top-2 left-2 rounded-md bg-red-500 px-2 py-1 text-xs font-bold text-white">
             %{discount} İNDİRİM
           </span>
@@ -48,16 +48,18 @@ export function ProductCard({ product }: { product: Product }) {
         )}
 
         <div className="mt-auto pt-3">
-          <div className="flex items-baseline gap-2">
-            <span className="text-lg font-bold text-ink-900">
-              {formatTRY(product.price)}
-            </span>
-            {product.oldPrice && product.oldPrice > product.price && (
-              <span className="text-sm text-ink-500 line-through">
-                {formatTRY(product.oldPrice)}
+          {SHOW_PRICES && (
+            <div className="flex items-baseline gap-2">
+              <span className="text-lg font-bold text-ink-900">
+                {formatTRY(product.price)}
               </span>
-            )}
-          </div>
+              {product.oldPrice && product.oldPrice > product.price && (
+                <span className="text-sm text-ink-500 line-through">
+                  {formatTRY(product.oldPrice)}
+                </span>
+              )}
+            </div>
+          )}
           <div className="mt-2">
             <AddToCartButton
               item={{

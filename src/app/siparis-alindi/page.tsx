@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getOrderById, getSettings } from "@/lib/db";
-import { formatTRY } from "@/lib/format";
+import { formatTRY, SHOW_PRICES } from "@/lib/format";
 
 export const metadata = {
   title: "Siparişiniz Alındı",
@@ -43,16 +43,20 @@ export default async function OrderReceivedPage(
                 <span className="text-ink-700">
                   {i.qty}× {i.name}
                 </span>
-                <span className="font-medium">{formatTRY(i.price * i.qty)}</span>
+                {SHOW_PRICES && (
+                  <span className="font-medium">{formatTRY(i.price * i.qty)}</span>
+                )}
               </li>
             ))}
           </ul>
-          <div className="mt-3 border-t border-ink-200 pt-3 flex justify-between">
-            <span className="font-semibold">Toplam</span>
-            <span className="font-bold text-brand-700">
-              {formatTRY(order.total)}
-            </span>
-          </div>
+          {SHOW_PRICES && (
+            <div className="mt-3 border-t border-ink-200 pt-3 flex justify-between">
+              <span className="font-semibold">Toplam</span>
+              <span className="font-bold text-brand-700">
+                {formatTRY(order.total)}
+              </span>
+            </div>
+          )}
 
           {order.paymentMethod === "havale" && (
             <div className="mt-4 rounded-lg bg-ink-100 p-4 text-sm">

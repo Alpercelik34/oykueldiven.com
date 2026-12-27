@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Link from "next/link";
 import { useCart } from "@/lib/cart";
-import { formatTRY } from "@/lib/format";
+import { formatTRY, SHOW_PRICES } from "@/lib/format";
 import { useSettings } from "@/lib/settings-context";
 import { createOrder } from "@/app/actions/orders";
 
@@ -149,28 +149,32 @@ export default function CheckoutPage() {
                 <span className="text-ink-700 line-clamp-1">
                   {i.qty}× {i.name}
                 </span>
-                <span className="font-medium whitespace-nowrap">
-                  {formatTRY(i.price * i.qty)}
-                </span>
+                {SHOW_PRICES && (
+                  <span className="font-medium whitespace-nowrap">
+                    {formatTRY(i.price * i.qty)}
+                  </span>
+                )}
               </li>
             ))}
           </ul>
-          <dl className="mt-4 space-y-2 border-t border-ink-200 pt-4 text-sm">
-            <div className="flex justify-between">
-              <dt className="text-ink-600">Ara Toplam</dt>
-              <dd>{formatTRY(total)}</dd>
-            </div>
-            <div className="flex justify-between">
-              <dt className="text-ink-600">Kargo</dt>
-              <dd>{shipping === 0 ? "Ücretsiz" : formatTRY(shipping)}</dd>
-            </div>
-            <div className="flex justify-between text-base border-t border-ink-200 pt-2">
-              <dt className="font-semibold">Toplam</dt>
-              <dd className="font-bold text-brand-700">
-                {formatTRY(grandTotal)}
-              </dd>
-            </div>
-          </dl>
+          {SHOW_PRICES && (
+            <dl className="mt-4 space-y-2 border-t border-ink-200 pt-4 text-sm">
+              <div className="flex justify-between">
+                <dt className="text-ink-600">Ara Toplam</dt>
+                <dd>{formatTRY(total)}</dd>
+              </div>
+              <div className="flex justify-between">
+                <dt className="text-ink-600">Kargo</dt>
+                <dd>{shipping === 0 ? "Ücretsiz" : formatTRY(shipping)}</dd>
+              </div>
+              <div className="flex justify-between text-base border-t border-ink-200 pt-2">
+                <dt className="font-semibold">Toplam</dt>
+                <dd className="font-bold text-brand-700">
+                  {formatTRY(grandTotal)}
+                </dd>
+              </div>
+            </dl>
+          )}
           <button
             type="submit"
             disabled={submitting}
